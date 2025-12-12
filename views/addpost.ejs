@@ -1,0 +1,27 @@
+<%- include("partials/header.ejs") %>
+<section>
+<h1 class="pb-3">Add Blogs</h1>
+
+<form action="/submit" method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="title">Title</label>
+        <input type="text" class="form-control" name="title" id="title" required>
+    </div>
+    <div class="mb-3">
+        <label for="description">Description</label>
+        <textarea name="description" class="form-control" id="description" cols="30" rows="10"></textarea>
+    </div>
+    <div class="mb-3">
+        <label for="image">Image</label>
+        <input type="file" class="form-control" name="image" id="image" required>
+    </div>
+    <div class="mb-3">
+        <input type="submit" class="btn btn-primary" value="Submit">
+    </div>
+</form>
+
+
+</section>
+
+
+<%- include("partials/footer.ejs") %>

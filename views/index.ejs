@@ -1,0 +1,43 @@
+<%- include("partials/header.ejs") %>
+
+
+
+<section>
+    <h1 class="mb-4">Blogs</h1>
+
+    <div class="card-container d-flex g-4">
+
+    <% if (blogs.length === 0) { %>
+        <p>No blog found</p>
+    <% } else { %>
+
+        <% blogs.forEach((blog,index) => { %>
+          
+            <div class="card" >
+                <% if (blog.image) { %>
+                     <img src="/uploads/<%= blog.image %>" width="100"  class="card-img-top" alt="<%= blog.image %>" />
+                <% } %>
+
+                <div class="card-body">
+                    <h5 class="card-title"><%= blog.title %></h5>
+                    <p class="card-text"><%= blog.content %></p>
+
+                  
+                    <a href="/editpost/<%= index %>" class="btn btn-warning">Edit</a>
+                    <a href="/deletepost/<%= index %>" class="btn btn-dark">Delete</a>
+                </div>
+
+
+            </div>
+           
+        <% }) %>
+
+    <% } %>
+    </div>
+</section>
+
+  
+
+
+
+<%- include("partials/footer.ejs") %>
